@@ -1,658 +1,549 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>목디스크 케어 - 휴식 알람 & 1분 루틴</title>
-  <style>
-    :root {
-      --bg: #f4f7f9;
-      --card: #ffffff;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --safe: #059669;
-      --warn: #dc2626;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="theme-color" content="#1e293b" />
+    <title>목디스크 케어 타이머</title>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --text: #0f172a;
+        --sub: #64748b;
+        --primary: #2563eb;
+        --primary-hover: #1d4ed8;
+        --accent: #0d9488;
+        --danger: #ef4444;
+        --border: #e2e8f0;
+      }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
-    }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f172a;
+          --card: #1e293b;
+          --text: #f1f5f9;
+          --sub: #94a3b8;
+          --primary: #3b82f6;
+          --primary-hover: #60a5fa;
+          --accent: #14b8a6;
+          --danger: #f87171;
+          --border: #334155;
+        }
+      }
 
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      display: flex;
-      justify-content: center;
-      padding: 20px 16px 40px;
-      line-height: 1.5;
-    }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
 
-    .app-container {
-      width: 100%;
-      max-width: 480px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR",
+          sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 16px;
+        line-height: 1.5;
+      }
 
-    header {
-      text-align: center;
-      padding-bottom: 4px;
-    }
+      .container {
+        width: 100%;
+        max-width: 420px;
+        background-color: var(--card);
+        border-radius: 20px;
+        padding: 24px 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        border: 1px solid var(--border);
+      }
 
-    header h1 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--text);
-    }
+      header {
+        text-align: center;
+        margin-bottom: 20px;
+      }
 
-    header p {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
+      header h1 {
+        font-size: 1.35rem;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
 
-    .card {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-      border: 1px solid var(--border);
-    }
+      header p {
+        font-size: 0.85rem;
+        color: var(--sub);
+      }
 
-    .section-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+      .mode-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        background-color: rgba(37, 99, 235, 0.1);
+        color: var(--primary);
+        margin-bottom: 12px;
+      }
 
-    /* 화면 꺼짐 방지 토글 */
-    .wakelock-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      font-size: 0.85rem;
-    }
+      .mode-badge.routine {
+        background-color: rgba(13, 148, 136, 0.15);
+        color: var(--accent);
+      }
 
-    .wakelock-label {
-      display: flex;
-      flex-direction: column;
-    }
+      .timer-box {
+        text-align: center;
+        padding: 20px 10px;
+        border-radius: 16px;
+        background-color: var(--bg);
+        border: 1px solid var(--border);
+        margin-bottom: 20px;
+      }
 
-    .wakelock-label span {
-      font-weight: 600;
-      color: var(--text);
-    }
+      .time-display {
+        font-size: 3.5rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 2px;
+        margin: 8px 0;
+      }
 
-    .wakelock-label small {
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
+      .step-info {
+        min-height: 82px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0 8px;
+      }
 
-    .toggle-btn {
-      padding: 6px 12px;
-      border-radius: 99px;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--muted);
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
+      .step-title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--accent);
+        margin-bottom: 4px;
+      }
 
-    .toggle-btn.active {
-      background: #ecfdf5;
-      border-color: var(--safe);
-      color: var(--safe);
-    }
+      .step-desc {
+        font-size: 0.9rem;
+        color: var(--text);
+      }
 
-    /* 타이머 섹션 */
-    .interval-selector {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
+      .preset-group {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
 
-    .interval-btn {
-      flex: 1;
-      padding: 9px 6px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      border-radius: 8px;
-      font-size: 0.83rem;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      transition: all 0.2s;
-    }
+      .preset-btn {
+        flex: 1;
+        padding: 10px 6px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background-color: var(--card);
+        color: var(--text);
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
 
-    .interval-btn.active {
-      background: #eff6ff;
-      border-color: var(--primary);
-      color: var(--primary);
-    }
+      .preset-btn.active {
+        background-color: var(--primary);
+        color: #ffffff;
+        border-color: var(--primary);
+      }
 
-    .timer-display {
-      text-align: center;
-      font-size: 3.2rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -1px;
-      margin: 10px 0 14px;
-      color: var(--text);
-    }
+      .btn-group {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
 
-    .timer-controls {
-      display: flex;
-      gap: 10px;
-    }
+      .btn {
+        flex: 1;
+        padding: 14px;
+        border-radius: 12px;
+        border: none;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+          opacity 0.2s,
+          transform 0.1s;
+      }
 
-    .btn {
-      flex: 1;
-      padding: 13px;
-      border: none;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
+      .btn:active {
+        transform: scale(0.98);
+      }
 
-    .btn-primary {
-      background: var(--primary);
-      color: white;
-    }
+      .btn-primary {
+        background-color: var(--primary);
+        color: #ffffff;
+      }
 
-    .btn-primary:hover {
-      background: var(--primary-hover);
-    }
+      .btn-accent {
+        background-color: var(--accent);
+        color: #ffffff;
+      }
 
-    .btn-secondary {
-      background: #e2e8f0;
-      color: var(--text);
-    }
+      .btn-outline {
+        background-color: transparent;
+        border: 1px solid var(--border);
+        color: var(--text);
+      }
 
-    .btn-secondary:hover {
-      background: #cbd5e1;
-    }
+      .options {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 14px;
+        background-color: var(--bg);
+        border-radius: 12px;
+        font-size: 0.85rem;
+        margin-bottom: 12px;
+      }
 
-    .btn-safe {
-      background: var(--safe);
-      color: white;
-    }
+      .status-line {
+        font-size: 0.78rem;
+        color: var(--sub);
+        text-align: center;
+      }
 
-    /* 1분 루틴 섹션 */
-    .routine-box {
-      background: #f8fafc;
-      border-radius: 12px;
-      padding: 16px;
-      border: 1px solid var(--border);
-    }
+      .caution {
+        margin-top: 16px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background-color: rgba(239, 68, 68, 0.08);
+        color: var(--danger);
+        font-size: 0.8rem;
+        text-align: center;
+      }
 
-    .step-badge {
-      display: inline-block;
-      background: #dbeafe;
-      color: var(--primary);
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 99px;
-      margin-bottom: 8px;
-    }
+      .hidden {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>목디스크 케어 타이머</h1>
+        <p>C3-4 안전 루틴 · 화면 꺼짐 방지 지원</p>
+      </header>
 
-    .routine-title {
-      font-size: 1.08rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .routine-desc {
-      font-size: 0.9rem;
-      color: #334155;
-      margin-bottom: 12px;
-    }
-
-    .progress-bar-bg {
-      width: 100%;
-      height: 8px;
-      background: #e2e8f0;
-      border-radius: 99px;
-      overflow: hidden;
-      margin-bottom: 8px;
-    }
-
-    .progress-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--safe);
-      transition: width 0.3s linear;
-    }
-
-    .routine-status {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
-    /* 안전 경고 배너 */
-    .safety-banner {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 0.83rem;
-      color: #991b1b;
-    }
-
-    .safety-banner strong {
-      display: block;
-      margin-bottom: 4px;
-      font-size: 0.88rem;
-    }
-
-    /* 모달 알림 */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.6);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
-
-    .modal-overlay.show {
-      display: flex;
-    }
-
-    .modal {
-      background: white;
-      border-radius: 16px;
-      padding: 24px;
-      max-width: 380px;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-    }
-
-    .modal h2 {
-      font-size: 1.2rem;
-      margin-bottom: 8px;
-    }
-
-    .modal p {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 20px;
-    }
-  </style>
-</head>
-<body>
-
-<div class="app-container">
-  <header>
-    <h1>목디스크(C3-4) 데스크 케어</h1>
-    <p>장시간 모니터·스마트폰 사용자를 위한 휴식 알람 & 안전 1분 루틴</p>
-  </header>
-
-  <!-- 1. 휴식 주기 타이머 -->
-  <section class="card">
-    <div class="section-title">
-      <span>⏱️ 작업 집중 & 휴식 타이머</span>
-      <span id="statusTag" style="font-size:0.8rem; color:#64748b;">대기 중</span>
-    </div>
-
-    <!-- 모바일 화면 꺼짐 방지 기능 -->
-    <div class="wakelock-bar">
-      <div class="wakelock-label">
-        <span>📱 모바일 화면 꺼짐 방지</span>
-        <small id="wakeLockDesc">타이머 작동 시 자동 활성화 (지원 브라우저)</small>
-      </div>
-      <button class="toggle-btn" id="wakeLockBtn">꺼짐</button>
-    </div>
-
-    <div class="interval-selector">
-      <button class="interval-btn active" data-min="30">30분 주기 (권장)</button>
-      <button class="interval-btn" data-min="40">40분 주기</button>
-      <button class="interval-btn" data-min="1">1분 (테스트)</button>
-    </div>
-
-    <div class="timer-display" id="timerDisplay">30:00</div>
-
-    <div class="timer-controls">
-      <button class="btn btn-primary" id="startBtn">타이머 시작</button>
-      <button class="btn btn-secondary" id="resetBtn">초기화</button>
-    </div>
-  </section>
-
-  <!-- 2. 앉아서 하는 1분 안전 루틴 -->
-  <section class="card">
-    <div class="section-title">
-      <span>🧘 앉아서 하는 1분 안전 루틴 (60초)</span>
-      <span id="routineStepCount" style="font-size:0.8rem; color:#059669;">준비</span>
-    </div>
-
-    <div class="routine-box">
-      <span class="step-badge" id="stepBadge">C3-4 안전 가동</span>
-      <div class="routine-title" id="routineTitle">1. 견갑골 가볍게 모으기 (20초)</div>
-      <div class="routine-desc" id="routineDesc">
-        등을 펴고 앉아 양쪽 날개뼈를 등 중앙으로 부드럽게 모으며 가슴을 엽니다. 5초 유지 후 힘 빼기를 반복하세요. (목에 힘 주지 않기)
+      <div class="timer-box">
+        <div id="modeBadge" class="mode-badge">작업 모드</div>
+        <div id="timeDisplay" class="time-display">30:00</div>
+        <div id="stepInfo" class="step-info hidden">
+          <div id="stepTitle" class="step-title"></div>
+          <div id="stepDesc" class="step-desc"></div>
+        </div>
       </div>
 
-      <div class="progress-bar-bg">
-        <div class="progress-bar-fill" id="routineProgress"></div>
+      <div id="presetGroup" class="preset-group">
+        <button type="button" class="preset-btn active" data-seconds="1800">
+          30분
+        </button>
+        <button type="button" class="preset-btn" data-seconds="2400">
+          40분
+        </button>
+        <button type="button" class="preset-btn" data-seconds="10">
+          테스트 10초
+        </button>
       </div>
 
-      <div class="routine-status">
-        <span id="routineTimerText">남은 시간: 60초</span>
-        <span>반동 금지 · 천천히 호흡</span>
+      <div class="btn-group">
+        <button type="button" id="startBtn" class="btn btn-primary">
+          시작
+        </button>
+        <button type="button" id="routineNowBtn" class="btn btn-accent">
+          1분 루틴 바로
+        </button>
+        <button type="button" id="resetBtn" class="btn btn-outline">
+          초기화
+        </button>
       </div>
 
-      <button class="btn btn-safe" style="width:100%;" id="startRoutineBtn">1분 루틴 시작하기</button>
+      <div class="options">
+        <label for="soundToggle" style="cursor: pointer"
+          >알람 소리(차임벨) / 진동</label
+        >
+        <input type="checkbox" id="soundToggle" checked />
+      </div>
+
+      <div id="wakeStatus" class="status-line">화면 꺼짐 방지: 대기 중</div>
+
+      <div class="caution">
+        주의: 목을 꺾거나 숙이지 말고, 저림이 커지면 즉시 중단하세요.
+      </div>
     </div>
-  </section>
 
-  <!-- 3. 즉각 중단 주의사항 -->
-  <div class="safety-banner">
-    <strong>⚠️ 동작 중 즉시 중단해야 하는 신호</strong>
-    왼쪽 견갑골 통증이 날카로워지거나, 팔·손끝 저림이 조금이라도 더 찌릿해지면 즉시 동작을 멈추고 편하게 기대어 휴식하세요. 목을 꺾거나 숙이지 마세요.
-  </div>
-</div>
+    <script>
+      (function () {
+        "use strict";
 
-<!-- 휴식 알림 모달 -->
-<div class="modal-overlay" id="alarmModal">
-  <div class="modal">
-    <h2>🔔 휴식 시간입니다!</h2>
-    <p>모니터·스마트폰에서 시선을 떼고, 자리에서 일어나거나 1분 안전 루틴으로 견갑골과 목의 긴장을 풀어주세요.</p>
-    <div style="display:flex; gap:8px;">
-      <button class="btn btn-safe" id="modalStartRoutine">1분 루틴 바로 시작</button>
-      <button class="btn btn-secondary" id="modalClose">닫기</button>
-    </div>
-  </div>
-</div>
+        const SAFE_ROUTINE_STEPS = [
+          {
+            title: "1단계: 어깨 힘 빼기 (20초)",
+            desc: "숨을 길게 내쉬며 양쪽 어깨를 귀에서 멀리 떨어뜨리고 등 아래로 툭 내려놓으세요.",
+          },
+          {
+            title: "2단계: 견갑골 모으기 (20초)",
+            desc: "가슴을 부드럽게 열고 양쪽 날개뼈(견갑골) 사이를 가볍게 조여 20초 유지합니다.",
+          },
+          {
+            title: "3단계: 가벼운 친턱 (20초)",
+            desc: "시선은 정면을 유지한 채 턱만 수평으로 살짝 뒤로 당깁니다. 힘을 과하게 주지 마세요.",
+          },
+        ];
 
-<script>
-  // --- 0. 모바일 화면 꺼짐 방지 (Screen Wake Lock API) ---
-  let wakeLock = null;
-  let wakeLockWanted = false;
-  const wakeLockBtn = document.getElementById('wakeLockBtn');
-  const wakeLockDesc = document.getElementById('wakeLockDesc');
+        const STEP_DURATION = 20;
 
-  async function requestWakeLock() {
-    if (!('wakeLock' in navigator)) {
-      wakeLockDesc.textContent = '현재 브라우저에서 미지원 (기기 설정 이용)';
-      wakeLockBtn.textContent = '미지원';
-      wakeLockBtn.disabled = true;
-      return;
-    }
-    try {
-      wakeLock = await navigator.wakeLock.request('screen');
-      wakeLockWanted = true;
-      wakeLockBtn.classList.add('active');
-      wakeLockBtn.textContent = '켜짐 (유지 중)';
-      wakeLockDesc.textContent = '화면이 자동으로 꺼지지 않습니다';
+        let workDuration = 1800;
+        let timeLeft = workDuration;
+        let mode = "work"; // "work" | "routine"
+        let routineIndex = 0;
+        let timerId = null;
+        let wakeLock = null;
+        let audioCtx = null;
 
-      wakeLock.addEventListener('release', () => {
-        wakeLockBtn.classList.remove('active');
-        wakeLockBtn.textContent = '꺼짐';
-      });
-    } catch (err) {
-      wakeLockDesc.textContent = '배터리 절약 모드 등에서는 제한될 수 있음';
-      wakeLockBtn.classList.remove('active');
-      wakeLockBtn.textContent = '꺼짐';
-    }
-  }
+        const modeBadge = document.getElementById("modeBadge");
+        const timeDisplay = document.getElementById("timeDisplay");
+        const stepInfo = document.getElementById("stepInfo");
+        const stepTitle = document.getElementById("stepTitle");
+        const stepDesc = document.getElementById("stepDesc");
+        const presetGroup = document.getElementById("presetGroup");
+        const presetBtns = document.querySelectorAll(".preset-btn");
+        const startBtn = document.getElementById("startBtn");
+        const routineNowBtn = document.getElementById("routineNowBtn");
+        const resetBtn = document.getElementById("resetBtn");
+        const soundToggle = document.getElementById("soundToggle");
+        const wakeStatus = document.getElementById("wakeStatus");
 
-  async function releaseWakeLock() {
-    wakeLockWanted = false;
-    if (wakeLock !== null) {
-      await wakeLock.release();
-      wakeLock = null;
-    }
-    wakeLockBtn.classList.remove('active');
-wakeLockBtn.textContent = '꺼짐';
-wakeLockDesc.textContent = '타이머 작동 시 자동 활성화 (지원 브라우저)';
-}
-wakeLockBtn.addEventListener('click', () => {
-if (wakeLock !== null) {
-releaseWakeLock();
-} else {
-requestWakeLock();
-}
-});
-// 탭 전환 후 복귀 시 화면 꺼짐 방지 재요청
-document.addEventListener('visibilitychange', () => {
-if (wakeLockWanted && document.visibilityState === 'visible') {
-requestWakeLock();
-}
-});
-// --- 1. 알람음 및 모바일 진동 ---
-function playGentleChime() {
-if ('vibrate' in navigator) {
-navigator.vibrate([250, 120, 250, 120, 400]);
-}
-try {
-const ctx = new (window.AudioContext || window.webkitAudioContext)();
-if (ctx.state === 'suspended') {
-ctx.resume();
-}
-const notes = [523.25, 659.25, 783.99];
-notes.forEach((freq, idx) => {
-const osc = ctx.createOscillator();
-const gain = ctx.createGain();
-osc.type = 'sine';
-osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.18);
-gain.gain.setValueAtTime(0.18, ctx.currentTime + idx * 0.18);
-gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.18 + 0.6);
-osc.connect(gain);
-gain.connect(ctx.destination);
-osc.start(ctx.currentTime + idx * 0.18);
-osc.stop(ctx.currentTime + idx * 0.18 + 0.65);
-});
-} catch (e) {
-console.log('오디오 재생 제한:', e);
-}
-}
-// --- 2. 휴식 주기 타이머 로직 (백그라운드 지연 보정 포함) ---
-let selectedMinutes = 30;
-let remainingSeconds = selectedMinutes * 60;
-let endTimeMs = null;
-let timerInterval = null;
-let isRunning = false;
-const timerDisplay = document.getElementById('timerDisplay');
-const startBtn = document.getElementById('startBtn');
-const resetBtn = document.getElementById('resetBtn');
-const statusTag = document.getElementById('statusTag');
-const intervalBtns = document.querySelectorAll('.interval-btn');
-const alarmModal = document.getElementById('alarmModal');
-function formatTime(sec) {
-const safeSec = Math.max(0, sec);
-const m = String(Math.floor(safeSec / 60)).padStart(2, '0');
-const s = String(safeSec % 60).padStart(2, '0');
-return ${m}:${s};
-}
-function updateTimerUI() {
-timerDisplay.textContent = formatTime(remainingSeconds);
-document.title = isRunning ? (${formatTime(remainingSeconds)}) 목디스크 케어 : '목디스크 케어 - 휴식 알람 & 1분 루틴';
-}
-intervalBtns.forEach(btn => {
-btn.addEventListener('click', () => {
-if (isRunning) pauseTimer();
-intervalBtns.forEach(b => b.classList.remove('active'));
-btn.classList.add('active');
-selectedMinutes = Number(btn.dataset.min);
-remainingSeconds = selectedMinutes * 60;
-startBtn.textContent = '타이머 시작';
-statusTag.textContent = '대기 중';
-updateTimerUI();
-});
-});
-function startTimer() {
-if ('Notification' in window && Notification.permission === 'default') {
-Notification.requestPermission();
-}
-// 모바일 오디오 잠금 해제용 초기화
-try {
-const unlockCtx = new (window.AudioContext || window.webkitAudioContext)();
-unlockCtx.resume();
-} catch (e) {}
-// 화면 꺼짐 방지 자동 활성화
-if (wakeLock === null) {
-requestWakeLock();
-}
-isRunning = true;
-endTimeMs = Date.now() + remainingSeconds * 1000;
-startBtn.textContent = '일시정지';
-statusTag.textContent = '집중 중...';
-statusTag.style.color = '#2563eb';
-timerInterval = setInterval(() => {
-remainingSeconds = Math.ceil((endTimeMs - Date.now()) / 1000);
-updateTimerUI();
-if (remainingSeconds <= 0) {
-pauseTimer();
-remainingSeconds = selectedMinutes * 60;
-startBtn.textContent = '타이머 시작';
-statusTag.textContent = '휴식 알림 완료';
-updateTimerUI();
-triggerBreakAlarm();
-}
-}, 500);
-}
-function pauseTimer() {
-isRunning = false;
-clearInterval(timerInterval);
-startBtn.textContent = '계속하기';
-statusTag.textContent = '일시정지';
-statusTag.style.color = '#64748b';
-}
-function triggerBreakAlarm() {
-playGentleChime();
-alarmModal.classList.add('show');
-if ('Notification' in window && Notification.permission === 'granted') {
-new Notification('목디스크 케어: 휴식 시간입니다!', {
-body: '30~40분이 지났습니다. 1분 안전 루틴으로 어깨와 등을 풀어주세요.'
-});
-}
-}
-startBtn.addEventListener('click', () => {
-if (isRunning) pauseTimer();
-else startTimer();
-});
-resetBtn.addEventListener('click', () => {
-pauseTimer();
-releaseWakeLock();
-remainingSeconds = selectedMinutes * 60;
-startBtn.textContent = '타이머 시작';
-statusTag.textContent = '대기 중';
-updateTimerUI();
-});
-// --- 3. 1분 안전 루틴 가이드 로직 ---
-const routineSteps = [
-{
-duration: 20,
-badge: '1단계 / 3단계 (0~20초)',
-title: '1. 견갑골 가볍게 모으기 (20초)',
-desc: '등을 펴고 앉아 양쪽 날개뼈를 등 중앙으로 부드럽게 모으며 가슴을 엽니다. 5초 유지 후 힘 빼기를 반복하세요.'
-},
-{
-duration: 20,
-badge: '2단계 / 3단계 (20~40초)',
-title: '2. 가벼운 턱 당기기 · 친턱 (20초)',
-desc: '시선은 정면을 유지한 채 턱만 뒤로 살짝 당겨 뒷목이 길어지는 느낌만 줍니다. (고개를 숙이지 마세요)'
-},
-{
-duration: 20,
-badge: '3단계 / 3단계 (40~60초)',
-title: '3. 어깨 으쓱 후 힘 빼기 & 시선 휴식 (20초)',
-desc: '숨을 들이마시며 양어깨를 귀 쪽으로 가볍게 올렸다가, 내쉬며 툭 떨어뜨립니다. 먼 곳을 바라보며 호흡하세요.'
-}
-];
-let routineInterval = null;
-let routineRunning = false;
-let routineStartMs = null;
-const totalRoutineSeconds = 60;
-const startRoutineBtn = document.getElementById('startRoutineBtn');
-const stepBadge = document.getElementById('stepBadge');
-const routineTitle = document.getElementById('routineTitle');
-const routineDesc = document.getElementById('routineDesc');
-const routineProgress = document.getElementById('routineProgress');
-const routineTimerText = document.getElementById('routineTimerText');
-const routineStepCount = document.getElementById('routineStepCount');
-function startRoutine() {
-if (routineRunning) {
-stopRoutine(false);
-return;
-}
-routineRunning = true;
-routineStartMs = Date.now();
-startRoutineBtn.textContent = '루틴 중단하기';
-startRoutineBtn.style.background = '#dc2626';
-updateRoutineUI(0);
-routineInterval = setInterval(() => {
-const elapsed = Math.floor((Date.now() - routineStartMs) / 1000);
-if (elapsed >= totalRoutineSeconds) {
-stopRoutine(true);
-} else {
-updateRoutineUI(elapsed);
-}
-}, 300);
-}
-function stopRoutine(completed = false) {
-routineRunning = false;
-clearInterval(routineInterval);
-startRoutineBtn.style.background = '#059669';
-if (completed) {
-playGentleChime();
-routineProgress.style.width = '100%';
-routineStepCount.textContent = '완료!';
-routineTitle.textContent = '🎉 1분 안전 루틴 완료!';
-routineDesc.textContent = '수고하셨습니다. 작업 타이머를 다시 시작해 바른 자세로 업무를 이어가세요.';
-routineTimerText.textContent = '완료됨 (60초)';
-startRoutineBtn.textContent = '다시 1분 루틴 하기';
-} else {
-routineProgress.style.width = '0%';
-routineStepCount.textContent = '준비';
-stepBadge.textContent = 'C3-4 안전 가동';
-routineTitle.textContent = routineSteps[0].title;
-routineDesc.textContent = routineSteps[0].desc;
-routineTimerText.textContent = '남은 시간: 60초';
-startRoutineBtn.textContent = '1분 루틴 시작하기';
-}
-}
-function updateRoutineUI(elapsed) {
-const stepIndex = Math.min(Math.floor(elapsed / 20), 2);
-const currentStep = routineSteps[stepIndex];
-stepBadge.textContent = currentStep.badge;
-routineTitle.textContent = currentStep.title;
-routineDesc.textContent = currentStep.desc;
-routineStepCount.textContent = ${stepIndex + 1} / 3 동작 진행 중;
-routineProgress.style.width = ${(elapsed / totalRoutineSeconds) * 100}%;
-routineTimerText.textContent = 남은 시간: ${totalRoutineSeconds - elapsed}초;
-}
-startRoutineBtn.addEventListener('click', startRoutine);
-// 모달 버튼 이벤트
-document.getElementById('modalClose').addEventListener('click', () => {
-alarmModal.classList.remove('show');
-});
-document.getElementById('modalStartRoutine').addEventListener('click', () => {
-alarmModal.classList.remove('show');
-if (!routineRunning) startRoutine();
-});
+        function formatTime(sec) {
+          const m = Math.floor(sec / 60);
+          const s = sec % 60;
+          return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+        }
+
+        function initAudio() {
+          if (!audioCtx) {
+            const AudioContext =
+              window.AudioContext || window.webkitAudioContext;
+            if (AudioContext) {
+              audioCtx = new AudioContext();
+            }
+          }
+          if (audioCtx && audioCtx.state === "suspended") {
+            audioCtx.resume();
+          }
+        }
+
+        function playChime(isEnd) {
+          if (!soundToggle.checked) return;
+
+          if (navigator.vibrate) {
+            navigator.vibrate(isEnd ? [200, 100, 200] : [120]);
+          }
+
+          try {
+            initAudio();
+            if (!audioCtx) return;
+
+            const now = audioCtx.currentTime;
+            const notes = isEnd ? [523.25, 659.25, 783.99] : [659.25];
+
+            notes.forEach(function (freq, idx) {
+              const osc = audioCtx.createOscillator();
+              const gain = audioCtx.createGain();
+              osc.type = "sine";
+              osc.frequency.setValueAtTime(freq, now + idx * 0.18);
+
+              gain.gain.setValueAtTime(0.001, now + idx * 0.18);
+              gain.gain.exponentialRampToValueAtTime(
+                0.18,
+                now + idx * 0.18 + 0.04,
+              );
+              gain.gain.exponentialRampToValueAtTime(
+                0.0001,
+                now + idx * 0.18 + 0.65,
+              );
+
+              osc.connect(gain);
+              gain.connect(audioCtx.destination);
+              osc.start(now + idx * 0.18);
+              osc.stop(now + idx * 0.18 + 0.7);
+            });
+          } catch (err) {
+            console.warn("알람 재생 실패:", err);
+          }
+        }
+
+        async function requestWakeLock() {
+          if (!("wakeLock" in navigator)) {
+            wakeStatus.textContent = "화면 꺼짐 방지: 현재 브라우저 미지원";
+            return;
+          }
+          try {
+            wakeLock = await navigator.wakeLock.request("screen");
+            wakeStatus.textContent = "화면 꺼짐 방지: 켜짐";
+            wakeLock.addEventListener("release", function () {
+              wakeStatus.textContent = "화면 꺼짐 방지: 대기 중";
+            });
+          } catch (err) {
+            wakeStatus.textContent = "화면 꺼짐 방지: 비활성(배터리/권한)";
+          }
+        }
+
+        async function releaseWakeLock() {
+          if (wakeLock !== null) {
+            try {
+              await wakeLock.release();
+            } catch (err) {
+              // 무시
+            }
+            wakeLock = null;
+          }
+          if ("wakeLock" in navigator) {
+            wakeStatus.textContent = "화면 꺼짐 방지: 대기 중";
+          }
+        }
+
+        function updateUI() {
+          timeDisplay.textContent = formatTime(timeLeft);
+
+          if (mode === "work") {
+            modeBadge.textContent = "작업 모드";
+            modeBadge.classList.remove("routine");
+            stepInfo.classList.add("hidden");
+            presetGroup.classList.remove("hidden");
+          } else {
+            const step = SAFE_ROUTINE_STEPS[routineIndex];
+            modeBadge.textContent =
+              "안전 루틴 (" +
+              (routineIndex + 1) +
+              "/" +
+              SAFE_ROUTINE_STEPS.length +
+              ")";
+            modeBadge.classList.add("routine");
+            stepTitle.textContent = step.title;
+            stepDesc.textContent = step.desc;
+            stepInfo.classList.remove("hidden");
+            presetGroup.classList.add("hidden");
+          }
+
+          startBtn.textContent = timerId ? "일시정지" : "시작";
+        }
+
+        function stopTimer() {
+          if (timerId) {
+            clearInterval(timerId);
+            timerId = null;
+          }
+          releaseWakeLock();
+          updateUI();
+        }
+
+        function startRoutine() {
+          mode = "routine";
+          routineIndex = 0;
+          timeLeft = STEP_DURATION;
+          playChime(true);
+          if (!timerId) {
+            startTimer();
+          } else {
+            updateUI();
+          }
+        }
+
+        function tick() {
+          if (timeLeft > 0) {
+            timeLeft -= 1;
+            updateUI();
+            return;
+          }
+
+          if (mode === "work") {
+            startRoutine();
+          } else {
+            if (routineIndex < SAFE_ROUTINE_STEPS.length - 1) {
+              routineIndex += 1;
+              timeLeft = STEP_DURATION;
+              playChime(false);
+              updateUI();
+            } else {
+              playChime(true);
+              stopTimer();
+              mode = "work";
+              timeLeft = workDuration;
+              updateUI();
+              alert("1분 안전 루틴 완료! 다시 편안한 자세로 작업하세요.");
+            }
+          }
+        }
+
+        function startTimer() {
+          initAudio();
+          requestWakeLock();
+          if (timerId) clearInterval(timerId);
+          timerId = setInterval(tick, 1000);
+          updateUI();
+        }
+
+        presetBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            presetBtns.forEach(function (b) {
+              b.classList.remove("active");
+            });
+            btn.classList.add("active");
+            workDuration = parseInt(btn.getAttribute("data-seconds"), 10);
+            if (!timerId && mode === "work") {
+              timeLeft = workDuration;
+              updateUI();
+            }
+          });
+        });
+
+        startBtn.addEventListener("click", function () {
+          if (timerId) {
+            stopTimer();
+          } else {
+            startTimer();
+          }
+        });
+
+        routineNowBtn.addEventListener("click", function () {
+          startRoutine();
+        });
+
+        resetBtn.addEventListener("click", function () {
+          stopTimer();
+          mode = "work";
+          routineIndex = 0;
+          timeLeft = workDuration;
+          updateUI();
+        });
+
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "visible" && timerId !== null) {
+            requestWakeLock();
+          }
+        });
+
+        updateUI();
+      })();
+    </script>
+  </body>
+</html>

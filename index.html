@@ -44,7 +44,7 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", sans-serif;
       background-color: var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -57,10 +57,10 @@
 
     .container {
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       background-color: var(--card);
       border-radius: 20px;
-      padding: 24px 20px;
+      padding: 22px 20px;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
       border: 2px solid var(--border);
       transition: border-color 0.3s, box-shadow 0.3s;
@@ -81,6 +81,30 @@
       }
     }
 
+    .lang-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .lang-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--sub);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
     .toast-banner {
       display: none;
       margin-bottom: 14px;
@@ -89,9 +113,10 @@
       background-color: rgba(217, 119, 6, 0.14);
       border: 1px solid var(--warn);
       color: var(--text);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       text-align: center;
+      overflow-wrap: anywhere;
     }
 
     .toast-banner.show {
@@ -100,17 +125,17 @@
 
     header {
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     header h1 {
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       font-weight: 700;
       margin-bottom: 4px;
     }
 
     header p {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--sub);
     }
 
@@ -118,64 +143,65 @@
       display: inline-block;
       padding: 4px 12px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      background-color: rgba(37, 99, 235, 0.1);
+      background-color: rgba(37, 99, 235, 0.12);
       color: var(--primary);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .mode-badge.ready {
-      background-color: rgba(217, 119, 6, 0.15);
+      background-color: rgba(217, 119, 6, 0.16);
       color: var(--warn);
     }
 
     .mode-badge.routine {
-      background-color: rgba(13, 148, 136, 0.15);
+      background-color: rgba(13, 148, 136, 0.16);
       color: var(--accent);
     }
 
     .timer-box {
       text-align: center;
-      padding: 20px 10px;
+      padding: 18px 10px;
       border-radius: 16px;
       background-color: var(--bg);
       border: 1px solid var(--border);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .time-display {
-      font-size: 3.5rem;
+      font-size: 3.4rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       letter-spacing: 2px;
-      margin: 8px 0;
+      margin: 6px 0;
     }
 
     .step-info {
-      min-height: 82px;
+      min-height: 88px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       padding: 0 8px;
+      overflow-wrap: anywhere;
     }
 
     .step-title {
-      font-size: 1.08rem;
+      font-size: 1.04rem;
       font-weight: 700;
       color: var(--accent);
       margin-bottom: 4px;
     }
 
     .step-desc {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--text);
     }
 
     .preset-group {
       display: flex;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .preset-btn {
@@ -185,7 +211,7 @@
       border: 1px solid var(--border);
       background-color: var(--card);
       color: var(--text);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -198,16 +224,16 @@
 
     .btn-group {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 14px;
     }
 
     .btn {
       flex: 1;
-      padding: 14px;
+      padding: 13px 10px;
       border-radius: 12px;
       border: none;
-      font-size: 0.98rem;
+      font-size: 0.94rem;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.1s;
@@ -246,6 +272,7 @@
       background-color: var(--card);
       color: var(--text);
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .options-box {
@@ -261,7 +288,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 9px 0;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       gap: 8px;
     }
 
@@ -277,13 +304,14 @@
     }
 
     .caution {
-      margin-top: 16px;
+      margin-top: 14px;
       padding: 10px 12px;
       border-radius: 10px;
       background-color: rgba(239, 68, 68, 0.08);
       color: var(--danger);
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       text-align: center;
+      overflow-wrap: anywhere;
     }
 
     .hidden {
@@ -293,11 +321,18 @@
 </head>
 <body>
   <div id="appContainer" class="container">
+    <div class="lang-bar" role="group" aria-label="Language">
+      <button type="button" class="lang-btn active" data-lang="ko">KO</button>
+      <button type="button" class="lang-btn" data-lang="zh">ZH</button>
+      <button type="button" class="lang-btn" data-lang="ja">JA</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+    </div>
+
     <div id="toastBanner" class="toast-banner"></div>
 
     <header>
-      <h1>목디스크 케어 타이머</h1>
-      <p>C3-4 안전 루틴 · 백그라운드 시각 보정</p>
+      <h1 id="appTitle">목디스크 케어 타이머</h1>
+      <p id="appSubtitle">C3-4 안전 루틴 · 백그라운드 시각 보정</p>
     </header>
 
     <div class="timer-box">
@@ -310,9 +345,9 @@
     </div>
 
     <div id="presetGroup" class="preset-group">
-      <button type="button" class="preset-btn active" data-seconds="1800">30분</button>
-      <button type="button" class="preset-btn" data-seconds="2400">40분</button>
-      <button type="button" class="preset-btn" data-seconds="10">테스트 10초</button>
+      <button type="button" class="preset-btn active" data-seconds="1800" data-i18n="preset30">30분</button>
+      <button type="button" class="preset-btn" data-seconds="2400" data-i18n="preset40">40분</button>
+      <button type="button" class="preset-btn" data-seconds="10" data-i18n="presetTest">테스트 10초</button>
     </div>
 
     <div class="btn-group">
@@ -323,62 +358,271 @@
 
     <div class="options-box">
       <div class="option-row">
-        <label for="soundToggle" style="cursor:pointer;">알람 소리(차임벨) / 진동</label>
+        <label for="soundToggle" style="cursor:pointer;" data-i18n="soundLabel">알람 소리(차임벨) / 진동</label>
         <input type="checkbox" id="soundToggle" checked>
       </div>
       <div class="option-row">
-        <label for="notifyToggle" style="cursor:pointer;">브라우저 알림 카드 사용</label>
+        <label for="notifyToggle" style="cursor:pointer;" data-i18n="notifyLabel">브라우저 알림 카드 사용</label>
         <input type="checkbox" id="notifyToggle" checked>
       </div>
       <div class="option-row">
-        <span style="color:var(--sub);">알림이 잘 뜨는지 미리 확인</span>
-        <button type="button" id="testNotifyBtn" class="btn-small">알림 테스트</button>
+        <span style="color:var(--sub);" data-i18n="testHint">알림이 잘 뜨는지 미리 확인</span>
+        <button type="button" id="testNotifyBtn" class="btn-small" data-i18n="testBtn">알림 테스트</button>
       </div>
     </div>
 
-    <div id="notifyStatus" class="status-line">브라우저 알림: 확인 중...</div>
-    <div id="wakeStatus" class="status-line">화면 꺼짐 방지: 대기 중</div>
+    <div id="notifyStatus" class="status-line"></div>
+    <div id="wakeStatus" class="status-line"></div>
 
-    <div class="caution">
-      주의: 목을 꺾거나 숙이지 말고, 저림이 커지면 즉시 중단하세요.
-    </div>
+    <div id="cautionBox" class="caution"></div>
   </div>
 
   <script>
     (function () {
       "use strict";
 
-      const DEFAULT_TITLE = "목디스크 케어 타이머";
-      const SAFE_ROUTINE_STEPS = [
-        {
-          title: "1단계: 어깨 힘 빼기 (20초)",
-          desc: "숨을 길게 내쉬며 양쪽 어깨를 귀에서 멀리 떨어뜨리고 등 아래로 툭 내려놓으세요."
+      const I18N = {
+        ko: {
+          htmlLang: "ko",
+          title: "목디스크 케어 타이머",
+          subtitle: "C3-4 안전 루틴 · 백그라운드 시각 보정",
+          preset30: "30분",
+          preset40: "40분",
+          presetTest: "테스트 10초",
+          start: "시작",
+          pause: "일시정지",
+          resume: "계속",
+          routineStart: "1분 루틴 시작",
+          routineReadyBtn: "1분 루틴 시작하기",
+          routineRestart: "루틴 처음부터",
+          reset: "초기화",
+          modeWork: "작업 모드",
+          modeReady: "휴식 대기 중",
+          modeRoutine: "안전 루틴 ({n}/{total})",
+          readyTitle: "작업 시간이 끝났습니다!",
+          readyDesc: "준비가 되면 아래 [1분 루틴 시작하기] 버튼을 눌러주세요.",
+          bannerReady: "휴식 시간입니다! 버튼을 눌러 1분 루틴을 시작하세요.",
+          bannerElapsed: " (종료 시각 {min}분 경과)",
+          bannerDone: "1분 안전 루틴 완료! 다시 편안한 자세로 작업하세요.",
+          notifReadyTitle: "휴식 시간입니다!",
+          notifReadyBody: "창을 열어 [1분 루틴 시작하기] 버튼을 눌러주세요.",
+          tabReady: "⏰ 휴식 대기 중 - 목디스크 케어",
+          notifDoneTitle: "1분 안전 루틴 완료!",
+          notifDoneBody: "편안한 자세로 다시 작업을 이어가세요.",
+          tabDone: "✓ 루틴 완료 - 목디스크 케어",
+          notifTestTitle: "알림 테스트 성공!",
+          notifTestBody: "다른 창이나 탭을 보고 있을 때도 이 카드가 뜹니다.",
+          soundLabel: "알람 소리(차임벨) / 진동",
+          notifyLabel: "브라우저 알림 카드 사용",
+          testHint: "알림이 잘 뜨는지 미리 확인",
+          testBtn: "알림 테스트",
+          notifyUnsupported: "브라우저 알림: 현재 브라우저 미지원",
+          notifyGranted: "브라우저 알림: 허용됨",
+          notifyDenied: "브라우저 알림: 차단됨 (브라우저 설정에서 허용 필요)",
+          notifyPrompt: "브라우저 알림: '시작' 또는 '알림 테스트' 클릭 시 권한 요청",
+          wakePrefix: "화면 꺼짐 방지: ",
+          wakeUnsupported: "현재 브라우저 미지원",
+          wakeIdle: "대기 중",
+          wakeActive: "켜짐",
+          wakePaused: "일시 해제 (화면 비활성)",
+          wakeDisabled: "비활성 (저전력 모드·권한 제한)",
+          caution: "주의: 목을 꺾거나 숙이지 말고, 저림이 커지면 즉시 중단하세요.",
+          steps: [
+            { title: "1단계: 어깨 힘 빼기 (20초)", desc: "숨을 길게 내쉬며 양쪽 어깨를 귀에서 멀리 떨어뜨리고 등 아래로 툭 내려놓으세요." },
+            { title: "2단계: 견갑골 모으기 (20초)", desc: "가슴을 부드럽게 열고 양쪽 날개뼈(견갑골) 사이를 가볍게 조여 20초 유지합니다." },
+            { title: "3단계: 가벼운 친턱 (20초)", desc: "시선은 정면을 유지한 채 턱만 수평으로 살짝 뒤로 당깁니다. 힘을 과하게 주지 마세요." }
+          ]
         },
-        {
-          title: "2단계: 견갑골 모으기 (20초)",
-          desc: "가슴을 부드럽게 열고 양쪽 날개뼈(견갑골) 사이를 가볍게 조여 20초 유지합니다."
+        zh: {
+          htmlLang: "zh-CN",
+          title: "颈椎护理计时器",
+          subtitle: "C3-4 安全例行 · 后台时间校准",
+          preset30: "30分钟",
+          preset40: "40分钟",
+          presetTest: "测试10秒",
+          start: "开始",
+          pause: "暂停",
+          resume: "继续",
+          routineStart: "开始1分钟动作",
+          routineReadyBtn: "点击开始1分钟动作",
+          routineRestart: "重新开始动作",
+          reset: "重置",
+          modeWork: "专注模式",
+          modeReady: "等待休息",
+          modeRoutine: "安全动作 ({n}/{total})",
+          readyTitle: "专注时间已结束！",
+          readyDesc: "准备好后，请点击下方【点击开始1分钟动作】。",
+          bannerReady: "该休息了！请点击按钮开始1分钟动作。",
+          bannerElapsed: "（已超时 {min} 分钟）",
+          bannerDone: "1分钟安全动作完成！请以舒适姿势继续工作。",
+          notifReadyTitle: "该休息了！",
+          notifReadyBody: "请打开页面并点击【点击开始1分钟动作】。",
+          tabReady: "⏰ 等待休息 - 颈椎护理",
+          notifDoneTitle: "1分钟安全动作完成！",
+          notifDoneBody: "请以舒适姿势继续工作。",
+          tabDone: "✓ 动作完成 - 颈椎护理",
+          notifTestTitle: "通知测试成功！",
+          notifTestBody: "切换其他窗口或标签页时也会显示此卡片。",
+          soundLabel: "提示音（编钟）/ 震动",
+          notifyLabel: "使用浏览器通知卡片",
+          testHint: "预先确认通知是否正常",
+          testBtn: "测试通知",
+          notifyUnsupported: "浏览器通知：当前浏览器不支持",
+          notifyGranted: "浏览器通知：已允许",
+          notifyDenied: "浏览器通知：已阻止（请在浏览器设置中允许）",
+          notifyPrompt: "浏览器通知：点击“开始”或“测试通知”时请求权限",
+          wakePrefix: "保持屏幕常亮：",
+          wakeUnsupported: "当前浏览器不支持",
+          wakeIdle: "待机",
+          wakeActive: "已开启",
+          wakePaused: "已暂停（屏幕未激活）",
+          wakeDisabled: "未启用（低电量模式或权限受限）",
+          caution: "注意：切勿后仰或低头折颈；若麻木加重请立即停止。",
+          steps: [
+            { title: "第1步：放松双肩（20秒）", desc: "缓慢呼气，让双肩远离耳朵并向后下方自然沉落。" },
+            { title: "第2步：收拢肩胛骨（20秒）", desc: "柔和打开胸口，让两侧肩胛骨之间轻轻靠拢并保持20秒。" },
+            { title: "第3步：轻度收下巴（20秒）", desc: "视线保持平视，仅将下巴水平微向后收，切勿过度用力。" }
+          ]
         },
-        {
-          title: "3단계: 가벼운 친턱 (20초)",
-          desc: "시선은 정면을 유지한 채 턱만 수평으로 살짝 뒤로 당깁니다. 힘을 과하게 주지 마세요."
+        ja: {
+          htmlLang: "ja",
+          title: "頸椎ケアタイマー",
+          subtitle: "C3-4 安全ルーティン · バックグラウンド時刻補正",
+          preset30: "30分",
+          preset40: "40分",
+          presetTest: "テスト10秒",
+          start: "開始",
+          pause: "一時停止",
+          resume: "再開",
+          routineStart: "1分ルーティン開始",
+          routineReadyBtn: "1分ルーティンを始める",
+          routineRestart: "最初からやり直す",
+          reset: "リセット",
+          modeWork: "作業モード",
+          modeReady: "休憩待機中",
+          modeRoutine: "安全ルーティン ({n}/{total})",
+          readyTitle: "作業時間が終了しました！",
+          readyDesc: "準備ができたら下の［1分ルーティンを始める］を押してください。",
+          bannerReady: "休憩時間です！ボタンを押して1分ルーティンを開始してください。",
+          bannerElapsed: "（終了から {min} 分経過）",
+          bannerDone: "1分安全ルーティン完了！楽な姿勢で作業に戻ってください。",
+          notifReadyTitle: "休憩時間です！",
+          notifReadyBody: "画面を開いて［1分ルーティンを始める］を押してください。",
+          tabReady: "⏰ 休憩待機中 - 頸椎ケア",
+          notifDoneTitle: "1分安全ルーティン完了！",
+          notifDoneBody: "楽な姿勢で作業に戻ってください。",
+          tabDone: "✓ ルーティン完了 - 頸椎ケア",
+          notifTestTitle: "通知テスト成功！",
+          notifTestBody: "別ウィンドウや別タブを見ていても通知カードが表示されます。",
+          soundLabel: "アラーム音（チャイム）/ バイブ",
+          notifyLabel: "ブラウザ通知カードを使用",
+          testHint: "通知表示を事前確認",
+          testBtn: "通知テスト",
+          notifyUnsupported: "ブラウザ通知：未対応ブラウザ",
+          notifyGranted: "ブラウザ通知：許可済み",
+          notifyDenied: "ブラウザ通知：ブロック中（ブラウザ設定で許可してください）",
+          notifyPrompt: "ブラウザ通知：「開始」または「通知テスト」で権限を要求",
+          wakePrefix: "画面スリープ防止：",
+          wakeUnsupported: "未対応ブラウザ",
+          wakeIdle: "待機中",
+          wakeActive: "有効",
+          wakePaused: "一時解除（画面非アクティブ）",
+          wakeDisabled: "無効（低電力モード・権限制限）",
+          caution: "注意：首を反らしたり深くうなだれたりせず、しびれが強くなったらすぐ中止してください。",
+          steps: [
+            { title: "ステップ1：肩の力を抜く（20秒）", desc: "息を長く吐き、両肩を耳から離して背中側へストンと落とします。" },
+            { title: "ステップ2：肩甲骨を寄せる（20秒）", desc: "胸をやさしく開き、左右の肩甲骨の間を軽く寄せて20秒保ちます。" },
+            { title: "ステップ3：軽いチンタック（20秒）", desc: "目線は正面のまま、あごだけを水平にわずかに引きます。力を入れすぎないでください。" }
+          ]
+        },
+        en: {
+          htmlLang: "en",
+          title: "Cervical Care Timer",
+          subtitle: "C3-4 Safe Routine · Background Time Sync",
+          preset30: "30m",
+          preset40: "40m",
+          presetTest: "Test 10s",
+          start: "Start",
+          pause: "Pause",
+          resume: "Resume",
+          routineStart: "Start 1m Routine",
+          routineReadyBtn: "Begin 1m Routine",
+          routineRestart: "Restart Routine",
+          reset: "Reset",
+          modeWork: "Work Mode",
+          modeReady: "Break Ready",
+          modeRoutine: "Safe Routine ({n}/{total})",
+          readyTitle: "Work session complete!",
+          readyDesc: "When ready, tap [Begin 1m Routine] below.",
+          bannerReady: "Break time! Tap the button to start the 1-minute routine.",
+          bannerElapsed: " ({min}m past end)",
+          bannerDone: "1-minute routine complete! Return to work in a comfortable posture.",
+          notifReadyTitle: "Break time!",
+          notifReadyBody: "Open the app and tap [Begin 1m Routine].",
+          tabReady: "⏰ Break Ready - Cervical Care",
+          notifDoneTitle: "1-minute routine complete!",
+          notifDoneBody: "Return to work in a comfortable posture.",
+          tabDone: "✓ Done - Cervical Care",
+          notifTestTitle: "Notification test succeeded!",
+          notifTestBody: "This card appears even when viewing another tab or window.",
+          soundLabel: "Chime sound / Vibration",
+          notifyLabel: "Browser notification cards",
+          testHint: "Verify alert delivery",
+          testBtn: "Test Alert",
+          notifyUnsupported: "Browser alerts: Unsupported in this browser",
+          notifyGranted: "Browser alerts: Allowed",
+          notifyDenied: "Browser alerts: Blocked (enable in site settings)",
+          notifyPrompt: "Browser alerts: Requested on Start or Test Alert",
+          wakePrefix: "Screen wake lock: ",
+          wakeUnsupported: "Unsupported",
+          wakeIdle: "Standby",
+          wakeActive: "Active",
+          wakePaused: "Released (inactive)",
+          wakeDisabled: "Unavailable (power/permission)",
+          caution: "Caution: Do not hyperextend or crane your neck; stop immediately if tingling worsens.",
+          steps: [
+            { title: "Step 1: Drop Shoulders (20s)", desc: "Exhale slowly and let both shoulders fall away from your ears down your back." },
+            { title: "Step 2: Retract Scapulae (20s)", desc: "Open your chest gently and draw your shoulder blades lightly together for 20s." },
+            { title: "Step 3: Gentle Chin Tuck (20s)", desc: "Keep eyes level and glide your chin slightly straight back without straining." }
+          ]
         }
-      ];
+      };
 
       const STEP_DURATION = 20;
 
+      function detectInitialLang() {
+        const hashMatch = window.location.hash.match(/lang=(ko|zh|ja|en)/i);
+        if (hashMatch) return hashMatch[1].toLowerCase();
+        try {
+          const saved = localStorage.getItem("neck_care_lang");
+          if (saved && I18N[saved]) return saved;
+        } catch (err) {}
+        const nav = (navigator.language || "ko").toLowerCase();
+        if (nav.startsWith("zh")) return "zh";
+        if (nav.startsWith("ja")) return "ja";
+        if (nav.startsWith("en")) return "en";
+        return "ko";
+      }
+
+      let currentLang = detectInitialLang();
       let workDuration = 1800;
       let timeLeft = workDuration;
-      let endTimestamp = null; // 백그라운드 복귀 시 보정용 종료 시각(ms)
+      let endTimestamp = null;
       let mode = "work"; // "work" | "ready" | "routine"
       let routineIndex = 0;
       let timerId = null;
       let wakeLock = null;
+      let wakeStateKey = "wakeIdle";
       let isManualRelease = false;
       let audioCtx = null;
       let titleFlashId = null;
+      let lastBanner = null; // { type: "ready" | "done", elapsedMin?: number, flash: boolean }
 
       const appContainer = document.getElementById("appContainer");
       const toastBanner = document.getElementById("toastBanner");
+      const appTitle = document.getElementById("appTitle");
+      const appSubtitle = document.getElementById("appSubtitle");
+      const cautionBox = document.getElementById("cautionBox");
       const modeBadge = document.getElementById("modeBadge");
       const timeDisplay = document.getElementById("timeDisplay");
       const stepInfo = document.getElementById("stepInfo");
@@ -386,6 +630,7 @@
       const stepDesc = document.getElementById("stepDesc");
       const presetGroup = document.getElementById("presetGroup");
       const presetBtns = document.querySelectorAll(".preset-btn");
+      const langBtns = document.querySelectorAll(".lang-btn");
       const startBtn = document.getElementById("startBtn");
       const routineNowBtn = document.getElementById("routineNowBtn");
       const resetBtn = document.getElementById("resetBtn");
@@ -395,6 +640,10 @@
       const notifyStatus = document.getElementById("notifyStatus");
       const wakeStatus = document.getElementById("wakeStatus");
 
+      function t(key) {
+        return (I18N[currentLang] && I18N[currentLang][key]) || I18N.ko[key];
+      }
+
       function formatTime(sec) {
         const safeSec = Math.max(0, sec);
         const m = Math.floor(safeSec / 60);
@@ -402,21 +651,22 @@
         return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
       }
 
-      function setWakeStatus(text) {
-        wakeStatus.textContent = "화면 꺼짐 방지: " + text;
+      function setWakeState(key) {
+        wakeStateKey = key;
+        wakeStatus.textContent = t("wakePrefix") + t(key);
       }
 
       function updateNotifyStatus() {
         if (!("Notification" in window)) {
-          notifyStatus.textContent = "브라우저 알림: 현재 브라우저 미지원";
+          notifyStatus.textContent = t("notifyUnsupported");
           return;
         }
         if (Notification.permission === "granted") {
-          notifyStatus.textContent = "브라우저 알림: 허용됨";
+          notifyStatus.textContent = t("notifyGranted");
         } else if (Notification.permission === "denied") {
-          notifyStatus.textContent = "브라우저 알림: 차단됨 (브라우저 설정에서 허용 필요)";
+          notifyStatus.textContent = t("notifyDenied");
         } else {
-          notifyStatus.textContent = "브라우저 알림: '시작' 또는 '알림 테스트' 클릭 시 권한 요청";
+          notifyStatus.textContent = t("notifyPrompt");
         }
       }
 
@@ -438,26 +688,45 @@
         }
       }
 
-      function showBanner(msg, keepFlashing) {
+      function renderBanner() {
+        if (!lastBanner) {
+          toastBanner.classList.remove("show");
+          appContainer.classList.remove("alert-flash");
+          return;
+        }
+        let msg = "";
+        if (lastBanner.type === "ready") {
+          msg = t("bannerReady");
+          if (lastBanner.elapsedMin && lastBanner.elapsedMin >= 1) {
+            msg += t("bannerElapsed").replace("{min}", String(lastBanner.elapsedMin));
+          }
+        } else if (lastBanner.type === "done") {
+          msg = t("bannerDone");
+        }
         toastBanner.textContent = msg;
         toastBanner.classList.add("show");
-        if (keepFlashing) {
+        if (lastBanner.flash) {
           appContainer.classList.add("alert-flash");
         } else {
           appContainer.classList.remove("alert-flash");
         }
       }
 
-      function hideBanner() {
-        toastBanner.classList.remove("show");
-        appContainer.classList.remove("alert-flash");
+      function setBanner(type, flash, elapsedMin) {
+        lastBanner = { type: type, flash: flash, elapsedMin: elapsedMin || 0 };
+        renderBanner();
+      }
+
+      function clearBanner() {
+        lastBanner = null;
+        renderBanner();
       }
 
       function startTitleFlash(msg) {
         stopTitleFlash();
         let toggle = false;
         titleFlashId = setInterval(function () {
-          document.title = toggle ? msg : DEFAULT_TITLE;
+          document.title = toggle ? msg : t("title");
           toggle = !toggle;
         }, 850);
       }
@@ -467,7 +736,7 @@
           clearInterval(titleFlashId);
           titleFlashId = null;
         }
-        document.title = DEFAULT_TITLE;
+        document.title = t("title");
       }
 
       function sendNotification(title, body, tabMsg) {
@@ -489,16 +758,14 @@
             notif.close();
           };
         } catch (err) {
-          console.warn("알림 카드 표시 실패:", err);
+          console.warn("Notification error:", err);
         }
       }
 
       function initAudio() {
         if (!audioCtx) {
           const AudioContext = window.AudioContext || window.webkitAudioContext;
-          if (AudioContext) {
-            audioCtx = new AudioContext();
-          }
+          if (AudioContext) audioCtx = new AudioContext();
         }
         if (audioCtx && audioCtx.state === "suspended") {
           audioCtx.resume();
@@ -507,80 +774,98 @@
 
       function playChime(isEnd) {
         if (!soundToggle.checked) return;
-
         if (navigator.vibrate) {
           navigator.vibrate(isEnd ? [200, 100, 200] : [120]);
         }
-
         try {
           initAudio();
           if (!audioCtx) return;
-
           const now = audioCtx.currentTime;
           const notes = isEnd ? [523.25, 659.25, 783.99] : [659.25];
-
           notes.forEach(function (freq, idx) {
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
             osc.type = "sine";
             osc.frequency.setValueAtTime(freq, now + idx * 0.18);
-
             gain.gain.setValueAtTime(0.001, now + idx * 0.18);
             gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.18 + 0.04);
             gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.18 + 0.65);
-
             osc.connect(gain);
             gain.connect(audioCtx.destination);
             osc.start(now + idx * 0.18);
             osc.stop(now + idx * 0.18 + 0.7);
           });
         } catch (err) {
-          console.warn("알람 재생 실패:", err);
+          console.warn("Audio error:", err);
         }
       }
 
       async function requestWakeLock() {
         if (!("wakeLock" in navigator)) {
-          setWakeStatus("현재 브라우저 미지원");
+          setWakeState("wakeUnsupported");
           return;
         }
         if (wakeLock !== null) {
-          setWakeStatus("켜짐");
+          setWakeState("wakeActive");
           return;
         }
         try {
           isManualRelease = false;
           wakeLock = await navigator.wakeLock.request("screen");
-          setWakeStatus("켜짐");
+          setWakeState("wakeActive");
           wakeLock.addEventListener("release", function () {
             wakeLock = null;
-            if (isManualRelease || timerId === null) {
-              setWakeStatus("대기 중");
-            } else {
-              setWakeStatus("일시 해제 (화면 비활성)");
-            }
+            setWakeState(isManualRelease || timerId === null ? "wakeIdle" : "wakePaused");
           });
         } catch (err) {
           wakeLock = null;
-          setWakeStatus("비활성 (저전력 모드·권한 제한)");
+          setWakeState("wakeDisabled");
         }
       }
 
       async function releaseWakeLock() {
         if (!("wakeLock" in navigator)) {
-          setWakeStatus("현재 브라우저 미지원");
+          setWakeState("wakeUnsupported");
           return;
         }
         isManualRelease = true;
         if (wakeLock !== null) {
           try {
             await wakeLock.release();
-          } catch (err) {
-            // 무시
-          }
+          } catch (err) {}
           wakeLock = null;
         }
-        setWakeStatus("대기 중");
+        setWakeState("wakeIdle");
+      }
+
+      function applyLanguage(lang) {
+        if (!I18N[lang]) return;
+        currentLang = lang;
+        document.documentElement.lang = t("htmlLang");
+        document.title = t("title");
+        appTitle.textContent = t("title");
+        appSubtitle.textContent = t("subtitle");
+        cautionBox.textContent = t("caution");
+        resetBtn.textContent = t("reset");
+
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          const key = el.getAttribute("data-i18n");
+          if (I18N[currentLang][key]) el.textContent = I18N[currentLang][key];
+        });
+
+        langBtns.forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-lang") === currentLang);
+        });
+
+        try {
+          localStorage.setItem("neck_care_lang", currentLang);
+          window.history.replaceState(null, "", "#lang=" + currentLang);
+        } catch (err) {}
+
+        updateNotifyStatus();
+        setWakeState(wakeStateKey);
+        renderBanner();
+        updateUI();
       }
 
       function updateUI() {
@@ -590,34 +875,37 @@
         routineNowBtn.classList.add("btn-accent");
 
         if (mode === "work") {
-          modeBadge.textContent = "작업 모드";
+          modeBadge.textContent = t("modeWork");
           stepInfo.classList.add("hidden");
           presetGroup.classList.remove("hidden");
           startBtn.classList.remove("hidden");
-          startBtn.textContent = timerId ? "일시정지" : "시작";
-          routineNowBtn.textContent = "1분 루틴 시작";
+          startBtn.textContent = timerId ? t("pause") : t("start");
+          routineNowBtn.textContent = t("routineStart");
         } else if (mode === "ready") {
-          modeBadge.textContent = "휴식 대기 중";
+          modeBadge.textContent = t("modeReady");
           modeBadge.classList.add("ready");
-          stepTitle.textContent = "작업 시간이 끝났습니다!";
-          stepDesc.textContent = "준비가 되면 아래 [1분 루틴 시작하기] 버튼을 눌러주세요.";
+          stepTitle.textContent = t("readyTitle");
+          stepDesc.textContent = t("readyDesc");
           stepInfo.classList.remove("hidden");
           presetGroup.classList.add("hidden");
           startBtn.classList.add("hidden");
           routineNowBtn.classList.remove("btn-accent");
           routineNowBtn.classList.add("btn-warn");
-          routineNowBtn.textContent = "1분 루틴 시작하기";
+          routineNowBtn.textContent = t("routineReadyBtn");
         } else {
-          const step = SAFE_ROUTINE_STEPS[routineIndex];
-          modeBadge.textContent = "안전 루틴 (" + (routineIndex + 1) + "/" + SAFE_ROUTINE_STEPS.length + ")";
+          const steps = t("steps");
+          const step = steps[routineIndex] || steps[0];
+          modeBadge.textContent = t("modeRoutine")
+            .replace("{n}", String(routineIndex + 1))
+            .replace("{total}", String(steps.length));
           modeBadge.classList.add("routine");
           stepTitle.textContent = step.title;
           stepDesc.textContent = step.desc;
           stepInfo.classList.remove("hidden");
           presetGroup.classList.add("hidden");
           startBtn.classList.remove("hidden");
-          startBtn.textContent = timerId ? "일시정지" : "계속";
-          routineNowBtn.textContent = "루틴 처음부터";
+          startBtn.textContent = timerId ? t("pause") : t("resume");
+          routineNowBtn.textContent = t("routineRestart");
         }
       }
 
@@ -626,30 +914,23 @@
           clearInterval(timerId);
           timerId = null;
         }
-        if (!keepEndTime) {
-          endTimestamp = null;
-        }
+        if (!keepEndTime) endTimestamp = null;
         releaseWakeLock();
         updateUI();
       }
 
-      function enterReadyState() {
+      function enterReadyState(elapsedMin) {
         stopTimer(false);
         mode = "ready";
-        timeLeft = STEP_DURATION * SAFE_ROUTINE_STEPS.length; // 01:00 준비 표시
+        timeLeft = STEP_DURATION * I18N.ko.steps.length;
         playChime(true);
-        showBanner("휴식 시간입니다! 버튼을 눌러 1분 루틴을 시작하세요.", true);
-        sendNotification(
-          "휴식 시간입니다!",
-          "창을 열어 [1분 루틴 시작하기] 버튼을 눌러주세요.",
-          "⏰ 휴식 대기 중 - 목디스크 케어"
-        );
+        setBanner("ready", true, elapsedMin || 0);
+        sendNotification(t("notifReadyTitle"), t("notifReadyBody"), t("tabReady"));
         updateUI();
       }
 
       function syncFromTimestamp() {
         if (timerId === null || endTimestamp === null) return;
-
         const remainingMs = endTimestamp - Date.now();
         const remainingSec = Math.ceil(remainingMs / 1000);
 
@@ -660,19 +941,20 @@
         }
 
         if (mode === "work") {
-          enterReadyState();
+          const elapsedMin = Math.floor(-remainingMs / 60000);
+          enterReadyState(elapsedMin);
           return;
         }
 
         if (mode === "routine") {
+          const steps = I18N.ko.steps;
           const overtimeSec = Math.floor(-remainingMs / 1000);
           const stepsToAdvance = 1 + Math.floor(overtimeSec / STEP_DURATION);
           const nextIndex = routineIndex + stepsToAdvance;
 
-          if (nextIndex < SAFE_ROUTINE_STEPS.length) {
+          if (nextIndex < steps.length) {
             routineIndex = nextIndex;
-            const nextStepEnd = endTimestamp + stepsToAdvance * STEP_DURATION * 1000;
-            endTimestamp = nextStepEnd;
+            endTimestamp = endTimestamp + stepsToAdvance * STEP_DURATION * 1000;
             timeLeft = Math.max(1, Math.ceil((endTimestamp - Date.now()) / 1000));
             playChime(false);
             updateUI();
@@ -681,12 +963,8 @@
             stopTimer(false);
             mode = "work";
             timeLeft = workDuration;
-            showBanner("1분 안전 루틴 완료! 다시 편안한 자세로 작업하세요.", false);
-            sendNotification(
-              "1분 안전 루틴 완료!",
-              "편안한 자세로 다시 작업을 이어가세요.",
-              "✓ 루틴 완료 - 목디스크 케어"
-            );
+            setBanner("done", false, 0);
+            sendNotification(t("notifDoneTitle"), t("notifDoneBody"), t("tabDone"));
             updateUI();
           }
         }
@@ -694,7 +972,7 @@
 
       function startRoutine() {
         stopTitleFlash();
-        hideBanner();
+        clearBanner();
         mode = "routine";
         routineIndex = 0;
         timeLeft = STEP_DURATION;
@@ -707,17 +985,21 @@
         initAudio();
         if (notifyToggle.checked) ensureNotifyPermission();
         stopTitleFlash();
-
         if (timeLeft <= 0) {
           timeLeft = mode === "work" ? workDuration : STEP_DURATION;
         }
         endTimestamp = Date.now() + timeLeft * 1000;
-
         if (timerId) clearInterval(timerId);
         timerId = setInterval(syncFromTimestamp, 500);
         requestWakeLock();
         updateUI();
       }
+
+      langBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyLanguage(btn.getAttribute("data-lang"));
+        });
+      });
 
       presetBtns.forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -733,25 +1015,22 @@
 
       startBtn.addEventListener("click", function () {
         if (timerId) {
-          // 일시정지 시점의 정확한 남은 시간 고정
           if (endTimestamp !== null) {
             timeLeft = Math.max(0, Math.ceil((endTimestamp - Date.now()) / 1000));
           }
           stopTimer(false);
         } else {
-          if (mode === "work") hideBanner();
+          if (mode === "work") clearBanner();
           startTimer();
         }
       });
 
-      routineNowBtn.addEventListener("click", function () {
-        startRoutine();
-      });
+      routineNowBtn.addEventListener("click", startRoutine);
 
       resetBtn.addEventListener("click", function () {
         stopTimer(false);
         stopTitleFlash();
-        hideBanner();
+        clearBanner();
         mode = "work";
         routineIndex = 0;
         timeLeft = workDuration;
@@ -762,11 +1041,7 @@
         initAudio();
         ensureNotifyPermission(function () {
           playChime(false);
-          sendNotification(
-            "알림 테스트 성공!",
-            "크롬의 다른 창을 보고 있을 때도 이 카드가 뜹니다.",
-            ""
-          );
+          sendNotification(t("notifTestTitle"), t("notifTestBody"), "");
         });
       });
 
@@ -780,21 +1055,13 @@
           stopTitleFlash();
           if (timerId !== null) {
             syncFromTimestamp();
-            if (timerId !== null) {
-              requestWakeLock();
-            }
+            if (timerId !== null) requestWakeLock();
           }
         }
       });
 
-      // 초기 상태 표시
-      if (!("wakeLock" in navigator)) {
-        setWakeStatus("현재 브라우저 미지원");
-      } else {
-        setWakeStatus("대기 중");
-      }
-      updateNotifyStatus();
-      updateUI();
+      wakeStateKey = ("wakeLock" in navigator) ? "wakeIdle" : "wakeUnsupported";
+      applyLanguage(currentLang);
     })();
   </script>
 </body>
